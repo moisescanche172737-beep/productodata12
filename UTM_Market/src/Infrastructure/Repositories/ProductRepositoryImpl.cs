@@ -120,7 +120,10 @@ internal sealed class ProductRepositoryImpl(IDbConnectionFactory dbConnectionFac
         command.Parameters.AddWithValue("@ProductoID", productId);
         command.Parameters.AddWithValue("@Stock", newStock);
 
-        await command.ExecuteNonQueryAsync(cancellationToken);
+        var rowsAffected = await command.ExecuteNonQueryAsync(cancellationToken);
+        
+        // --- TEMPORARY DIAGNOSTIC ---
+        Console.WriteLine($"[DEBUG] UpdateStockAsync: ProductID={productId}, NewStock={newStock}, RowsAffected={rowsAffected}");
     }
     
     public async Task<int> CountAllAsync(CancellationToken cancellationToken = default)

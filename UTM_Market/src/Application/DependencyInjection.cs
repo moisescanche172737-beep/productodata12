@@ -23,6 +23,15 @@ public static class DependencyInjection
         services.AddScoped<IGetSaleByIdUseCase, GetSaleByIdUseCaseImpl>();
         services.AddScoped<IUpdateSaleStatusUseCase, UpdateSaleStatusUseCaseImpl>();
 
+        // Customer Use Cases
+        services.AddScoped<ICreateCustomerUseCase, CreateCustomerUseCaseImpl>();
+        services.AddScoped<IFindCustomersUseCase, FindCustomersUseCaseImpl>();
+        services.AddScoped<IGetAllCustomersUseCase, GetAllCustomersUseCaseImpl>();
+        services.AddScoped<IGetCustomerByIdUseCase, GetCustomerByIdUseCaseImpl>();
+        services.AddScoped<IGetCustomerByEmailUseCase, GetCustomerByEmailUseCaseImpl>();
+        services.AddScoped<IUpdateCustomerUseCase, UpdateCustomerUseCaseImpl>();
+        services.AddScoped<IUpdateCustomerStatusUseCase, UpdateCustomerStatusUseCaseImpl>();
+
         return services;
     }
 }

@@ -24,6 +24,7 @@ public static class DependencyInjection
         // Register repositories
         services.AddScoped<IProductRepository, Repositories.ProductRepositoryImpl>();
         services.AddScoped<ISaleRepository, Repositories.SaleRepositoryImpl>();
+        services.AddScoped<ICustomerRepository, Repositories.CustomerRepositoryImpl>();
 
         return services;
     }
